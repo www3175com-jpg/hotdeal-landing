@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>핫딜 알리미 | 내려간 가격을 카카오톡으로 바로</title>
+<meta name="description" content="주부가 필요해서 만든 핫딜방. 가격이 내려간 생필품과 먹거리를 카카오톡으로 바로 알려 드려요. 입장은 무료예요.">
+<meta property="og:title" content="조금 더 저렴하게, 조금 더 빠르게. 핫딜 알리미">
+<meta property="og:description" content="주부가 필요해서 만든 핫딜방. 가격이 내려간 생필품과 먹거리를 카카오톡으로 바로 알려 드려요. 입장은 무료예요.">
+<meta name="theme-color" content="#FFE600">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5.3.1/index.css">
+<style>
+:root {
+  --yellow: #FFE600;      /* 가격표 노랑 */
+  --red: #E8001C;         /* 세일 빨강 */
+  --ink: #000;
+  --paper: #fff;
+  --shelf: #F1F2F4;       /* 선반 회색 */
+  --mute: #55595E;
+  --line: #D9DCE0;
+  --display: "Black Han Sans", "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6; font-weight: 500;
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* 맨 위 */
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+.brand { font-family: var(--display); font-size: 22px; letter-spacing: -.01em; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.status i { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.status.is-on i { animation: blink 1.4s ease-in-out infinite; }
+.status.is-off i { background: var(--mute); }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* 첫 화면 */
+.hero { padding-block: 20px 56px; }
+.hero h1 {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(46px, 13.2vw, 100px); line-height: 1.08; letter-spacing: -.015em;
+}
+.hero h1 span { display: block; white-space: nowrap; }
+.hero .lead { margin-top: 18px; font-size: clamp(18px, 4.8vw, 22px); line-height: 1.5; font-weight: 600; max-width: 22em; }
+.join {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 440px; min-height: 66px; margin-top: 26px; padding: 0 20px;
+  background: var(--yellow); color: var(--ink); text-decoration: none;
+  border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 var(--ink);
+  font-size: 21px; font-weight: 800; letter-spacing: -.01em;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.join:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.join svg { width: 26px; height: 26px; flex: none; }
+.assure { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; font-size: 15px; font-weight: 700; }
+.assure li { display: inline-flex; align-items: center; gap: 6px; }
+.assure li::before { content: ""; width: 14px; height: 8px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(-45deg) translateY(-2px); }
+
+/* 휴대폰 화면: 방에 글이 올라오는 모습 */
+.demo { margin-top: 44px; }
+.phone {
+  width: min(100%, 376px); margin: 0 auto; background: var(--shelf);
+  border: 10px solid var(--ink); border-radius: 42px; overflow: hidden; position: relative;
+}
+.phone-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.phone-head b { font-size: 17px; font-weight: 800; }
+.phone-head time { font-size: 13px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.feed { height: 456px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.deal { flex: none; margin-top: 10px; padding: 12px 14px 13px; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px 18px 18px 4px; overflow: hidden; }
+.deal.arrive { animation: arrive .42s cubic-bezier(.2, .9, .25, 1.15) both; transform-origin: 0 100%; }
+@keyframes arrive {
+  from { max-height: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; border-width: 0; opacity: 0; transform: scale(.9); }
+  to { max-height: 150px; opacity: 1; transform: none; }
+}
+.deal .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.deal .name { font-size: 15.5px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.deal .when { flex: none; font-size: 12.5px; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.deal.is-fresh .when { color: var(--paper); background: var(--red); padding: 1px 7px; border-radius: 99px; }
+.deal .price { margin-top: 2px; font-family: var(--display); font-size: 27px; line-height: 1.2; color: var(--red); letter-spacing: -.01em; }
+.deal .price small { font-family: var(--body); font-size: 15px; font-weight: 800; margin-left: 1px; }
+.deal .note { display: inline-block; margin-top: 4px; padding: 1px 7px; background: var(--yellow); font-size: 13.5px; font-weight: 800; }
+.wait { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px 18px 18px 4px; font-size: 13.5px; font-weight: 700; color: var(--mute); }
+.wait span { display: inline-flex; gap: 4px; }
+.wait span i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: dot 1s ease-in-out infinite; }
+.wait span i:nth-child(2) { animation-delay: .15s; }
+.wait span i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: .3; } 30% { transform: translateY(-4px); opacity: 1; } }
+.alert { position: absolute; left: 10px; right: 10px; top: 10px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--ink); color: var(--paper); border-radius: 16px; font-size: 14px; font-weight: 700; line-height: 1.35; transform: translateY(-140%); transition: transform .32s cubic-bezier(.2, .9, .25, 1.1); }
+.alert.show { transform: none; }
+.alert svg { flex: none; width: 20px; height: 20px; color: var(--yellow); }
+.alert b { display: block; font-size: 12px; font-weight: 800; color: var(--yellow); }
+.alert span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.feed-empty { margin: auto 0; padding: 0 8px; text-align: center; font-size: 15px; font-weight: 700; color: var(--mute); }
+.demo-note { width: min(100%, 376px); margin: 14px auto 0; font-size: 13.5px; line-height: 1.5; color: var(--mute); text-align: center; }
+.demo-note b { color: var(--ink); background: var(--yellow); padding: 0 5px; }
+
+/* 아래 구간들 */
+.band { padding: 64px 0; }
+.band.shelf { background: var(--shelf); }
+.band h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 8.6vw, 54px); line-height: 1.16; letter-spacing: -.01em; }
+.band .sub { margin-top: 14px; font-size: 18px; line-height: 1.6; max-width: 30em; }
+
+.facts { margin-top: 30px; border-top: 3px solid var(--ink); }
+.facts li { padding: 22px 0; border-bottom: 3px solid var(--ink); }
+.facts strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 46px); line-height: 1.15; }
+.facts p { margin-top: 6px; font-size: 17px; }
+
+.goods { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.goods li { padding: 8px 18px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 99px; font-size: 19px; font-weight: 800; }
+.goods li:nth-child(3n+1) { background: var(--yellow); }
+
+.steps { margin-top: 30px; counter-reset: step; display: grid; gap: 18px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); font-family: var(--display); font-size: 26px; }
+
+.faq { margin-top: 26px; border-top: 3px solid var(--ink); }
+.faq details { border-bottom: 2px solid var(--ink); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; font-size: 19px; font-weight: 800; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat; transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { padding: 0 0 22px; font-size: 17px; max-width: 34em; }
+
+.last { background: var(--yellow); padding: 72px 0 80px; }
+.last h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 10.2vw, 76px); line-height: 1.1; letter-spacing: -.015em; }
+.last h2 span { display: block; white-space: nowrap; }
+.last .join { background: var(--ink); color: var(--yellow); box-shadow: 0 6px 0 rgba(0, 0, 0, .28); margin-top: 30px; }
+.last .join:active { box-shadow: 0 2px 0 rgba(0, 0, 0, .28); }
+
+.foot { padding-block: 32px 120px; font-size: 13.5px; line-height: 1.6; color: var(--mute); }
+.foot b { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--ink); }
+
+/* 화면 아래 고정 버튼 (첫 화면 버튼이 안 보일 때만) */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--ink); transform: translateY(110%); transition: transform .25s ease; }
+.dock.show { transform: none; }
+.dock .join { margin: 0 auto; min-height: 56px; font-size: 19px; box-shadow: 0 4px 0 var(--ink); }
+
+@media (min-width: 900px) {
+  .wrap { padding: 0 40px; }
+  .top { padding-block: 24px; }
+  .brand { font-size: 26px; }
+  .hero { padding-block: 36px 96px; }
+  .hero h1 { font-size: clamp(54px, 6.1vw, 84px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; }
+  .demo { margin-top: 0; }
+  .band { padding: 104px 0; }
+  .split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
+  .split .facts, .split .faq, .split .steps { margin-top: 6px; }
+  .last { padding: 112px 0 120px; }
+  .foot { padding-bottom: 48px; }
+  .dock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status.is-on i, .wait span i, .deal.arrive { animation: none; }
+  .dock, .join, .faq summary::after, .alert { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <span class="brand">핫딜 알리미</span>
+  <span class="status is-on" id="status"><i></i><span>지금 알림 보내는 중</span></span>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1><span>조금 더 저렴하게,</span><span>조금 더 빠르게.</span></h1>
+        <p class="lead">주부가 필요해서 만든 핫딜방. 가격이 내려간 생필품과 먹거리를 카카오톡으로 바로 알려 드려요. 들어와서 무료로 받아 가세요.</p>
+        <a class="join" id="join-main" data-join href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.7.5l4-2.6c.5.1 1 .1 1.6.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+          카카오톡으로 무료 입장
+        </a>
+        <ul class="assure">
+          <li>입장 무료</li>
+          <li>딜만 올라오는 방</li>
+          <li>언제든 나가기</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <div class="phone" aria-label="방에 핫딜이 올라오는 모습">
+          <div class="alert" id="alert" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.2-6.8V3.5a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+            <div><b>새 핫딜 알림</b><span id="alert-text"></span></div>
+          </div>
+          <div class="phone-head"><b>핫딜 알리미</b><time id="clock"></time></div>
+          <div class="feed" id="feed"></div>
+        </div>
+        <p class="demo-note" id="demo-note">오늘 방에 올라온 글을 차례로 보여 드려요. 가격은 글이 올라온 시각 기준이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band shelf">
+    <div class="wrap split">
+      <div>
+        <h2>이렇게 알려 드려요</h2>
+        <p class="sub">쉴 새 없이 울리는 방이 아니에요. 볼 만한 것만, 정해진 시간에만 올려요.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>내려간 가격 먼저</strong><p>어제보다 가격이 내려간 상품, 오늘만 하는 특가, 많이 찾는 인기 상품을 올려요.</p></li>
+        <li><strong>15~25분에 한 건</strong><p>하루 40건 안팎이에요. 올라오는 즉시 카카오톡 알림으로 받아요.</p></li>
+        <li><strong>아침 8시부터 밤 10시</strong><p>밤에는 올리지 않아요.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>주부가 필요해서 만든 핫딜방</h2>
+      <p class="sub">살림하는 주부의 아이디어로 시작했어요. 화장지, 세제, 라면, 계란, 기저귀. 어차피 사야 하는 것들이라면 내려갔을 때 사는 게 이득이니까요. 장 보기 전에 방부터 한 번 열어 보세요.</p>
+      <ul class="goods">
+        <li>생필품</li><li>먹거리</li><li>육아용품</li><li>주방 살림</li><li>세제 휴지</li><li>간식 음료</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band shelf">
+    <div class="wrap split">
+      <h2>들어오는 방법</h2>
+      <ol class="steps">
+        <li>'카카오톡으로 무료 입장' 버튼을 눌러요</li>
+        <li>카카오톡이 열리면 '참여하기'를 눌러요</li>
+        <li>알림을 켜 두면 끝이에요</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <h2>자주 묻는 것</h2>
+      <div class="faq">
+        <details><summary>정말 무료인가요?</summary><p>네. 들어오는 것도, 방에 있는 것도 무료예요. 가입비나 결제는 없어요.</p></details>
+        <details><summary>그럼 운영은 어떻게 하나요?</summary><p>방에 올라오는 링크는 제휴 링크예요. 링크로 구매하면 운영자가 판매처에서 일정액의 수수료를 받아요. 구매하는 분이 내는 가격은 같아요.</p></details>
+        <details><summary>알림이 너무 자주 오지 않나요?</summary><p>15~25분에 한 건, 아침 8시부터 밤 10시까지만 올려요. 카카오톡에서 이 방 알림만 꺼 둘 수도 있어요.</p></details>
+        <details><summary>들어가면 지난 글도 볼 수 있나요?</summary><p>네. 들어오기 전에 올라온 글도 볼 수 있어요.</p></details>
+        <details><summary>가격이 글과 다르면요?</summary><p>가격은 글이 올라온 시각 기준이에요. 특가는 금방 끝나기도 하니, 구매 전에 판매 페이지의 가격을 확인해 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2><span>오늘 내려간 가격,</span><span>방에서 확인하세요.</span></h2>
+      <a class="join" data-join href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-.9 3.4c-.1.4.3.7.7.5l4-2.6c.5.1 1 .1 1.6.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>
+        카카오톡으로 무료 입장
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <b>핫딜 알리미</b>
+  방에 올라오는 링크는 제휴 링크이며, 구매 시 운영자가 일정액의 수수료를 받습니다. 가격과 재고는 판매처 사정에 따라 달라질 수 있습니다.
+</footer>
+
+<div class="dock" id="dock">
+  <a class="join" data-join href="#">카카오톡으로 무료 입장</a>
+</div>
+
+<script>
+/* ---------- 설정 ---------- */
+var CONFIG = {
+  rooms: {                                   // 주소 끝에 ?r=1 처럼 붙이면 그 방으로 보낸다. 없으면 셋 중 하나
+    "1": "https://open.kakao.com/o/pCHRbG1i",
+    "2": "https://open.kakao.com/o/p5mCcG1i",
+    "3": "https://open.kakao.com/o/p7Pe9F1i"
+  },
+  dataUrl: "https://raw.githubusercontent.com/www3175com-jpg/hotdeal-data/main/deals.json",   // 봇이 방에 올린 글 목록
+  pollSeconds: 60,
+  metaPixelId: "",                           // 메타 픽셀 번호를 넣으면 버튼을 누를 때 기록한다
+  preview: false                             // true 면 deals.json 대신 예시 상품을 보여 준다 (시안 확인용)
+};
+
+/* ---------- 입장 버튼 ---------- */
+(function () {
+  var keys = Object.keys(CONFIG.rooms), pick = null;
+  try { pick = new URLSearchParams(location.search).get("r"); } catch (e) {}
+  if (!CONFIG.rooms[pick]) {
+    try { pick = sessionStorage.getItem("room"); } catch (e) {}
+    if (!CONFIG.rooms[pick]) pick = keys[Math.floor(Math.random() * keys.length)];
+  }
+  try { sessionStorage.setItem("room", pick); } catch (e) {}
+  document.querySelectorAll("[data-join]").forEach(function (a) {
+    a.href = CONFIG.rooms[pick];
+    a.addEventListener("click", function () {
+      if (window.fbq) window.fbq("track", "Lead", { content_name: "room-" + pick });
+    });
+  });
+  if (CONFIG.metaPixelId) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", CONFIG.metaPixelId); fbq("track", "PageView");
+  }
+  var dock = document.getElementById("dock"), main = document.getElementById("join-main");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { dock.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(main);
+  }
+})();
+
+/* ---------- 시각 ---------- */
+var KST = "Asia/Seoul";
+function clockText(d) { return new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: KST }).format(d); }
+function kstHour(d) { return Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: KST }).format(d)) % 24; }
+function agoText(d) {
+  var m = Math.round((Date.now() - d.getTime()) / 60000);
+  if (m < 2) return "방금";
+  if (m < 60) return m + "분 전";
+  return clockText(d);
+}
+function won(n) { return Number(n).toLocaleString("ko-KR"); }
+
+(function tick() {
+  var now = new Date(), h = kstHour(now), on = h >= 8 && h < 22, el = document.getElementById("status");
+  document.getElementById("clock").textContent = clockText(now);
+  el.className = "status " + (on ? "is-on" : "is-off");
+  el.lastElementChild.textContent = on ? "지금 알림 보내는 중" : "아침 8시에 다시 올라와요";
+  setTimeout(tick, 20000);
+})();
+
+/* ---------- 방에 글이 올라오는 모습 ---------- */
+(function () {
+  var feed = document.getElementById("feed");
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var shown = {}, queue = [], busy = false, waitEl = null, MAX = 4;
+
+  function dealEl(d, animate) {
+    var el = document.createElement("div"), t = new Date(d.t), fresh = Date.now() - t.getTime() < 120000;
+    el.className = "deal" + (animate ? " arrive" : "") + (fresh ? " is-fresh" : "");
+    el.dataset.t = d.t;
+    var row = document.createElement("div"); row.className = "row";
+    var name = document.createElement("span"); name.className = "name"; name.textContent = d.name;
+    var when = document.createElement("span"); when.className = "when"; when.textContent = agoText(t);
+    row.appendChild(name); row.appendChild(when); el.appendChild(row);
+    var price = document.createElement("div"); price.className = "price"; price.textContent = won(d.price);
+    var unit = document.createElement("small"); unit.textContent = "원"; price.appendChild(unit); el.appendChild(price);
+    if (d.note) { var note = document.createElement("span"); note.className = "note"; note.textContent = d.note; el.appendChild(note); }
+    return el;
+  }
+  function setWait(text) {
+    if (waitEl) { waitEl.remove(); waitEl = null; }
+    if (!text) return;
+    waitEl = document.createElement("div"); waitEl.className = "wait";
+    waitEl.appendChild(document.createTextNode(text));
+    var dots = document.createElement("span"); dots.innerHTML = "<i></i><i></i><i></i>"; waitEl.appendChild(dots);
+    feed.appendChild(waitEl);
+  }
+  function put(d, animate) {
+    setWait("");
+    feed.appendChild(dealEl(d, animate));
+    var items = feed.querySelectorAll(".deal");
+    for (var i = 0; i < items.length - MAX; i++) items[i].remove();
+  }
+  function pump() {
+    if (busy) return;
+    if (!queue.length) { setWait("다음 딜 기다리는 중"); return; }
+    busy = true;
+    setWait("새 딜 올라오는 중");
+    setTimeout(function () {
+      var d = queue.shift();
+      put(d, true);
+      ring(d);
+      setTimeout(function () { busy = false; pump(); }, 2100);
+    }, 900);
+  }
+  var alertEl = document.getElementById("alert"), alertTimer = null;
+  function ring(d) {                               // 휴대폰 위쪽에 알림이 내려왔다가 올라간다
+    document.getElementById("alert-text").textContent = d.name + " " + won(d.price) + "원";
+    alertEl.classList.add("show");
+    clearTimeout(alertTimer);
+    alertTimer = setTimeout(function () { alertEl.classList.remove("show"); }, 1500);
+  }
+  function take(list) {
+    var fresh = list.filter(function (d) { return d && d.t && d.name && d.price && !shown[d.t + d.name]; })
+                    .sort(function (a, b) { return new Date(a.t) - new Date(b.t); });
+    fresh.forEach(function (d) { shown[d.t + d.name] = 1; });
+    return fresh;
+  }
+  function start(list) {
+    var deals = take(list).slice(-6);
+    feed.textContent = "";
+    if (!deals.length) { empty(); return; }
+    if (calm) { deals.slice(-MAX).forEach(function (d) { put(d, false); }); return; }
+    deals.slice(0, 2).forEach(function (d) { put(d, false); });
+    queue = deals.slice(2);
+    setTimeout(pump, 700);
+  }
+  function more(list) { take(list).forEach(function (d) { queue.push(d); }); if (!calm) pump(); else queue.splice(0).forEach(function (d) { put(d, false); }); }
+  function empty() {
+    var p = document.createElement("p"); p.className = "feed-empty";
+    p.textContent = "지금은 목록을 불러오지 못했어요. 방에 들어가면 바로 볼 수 있어요.";
+    feed.textContent = ""; feed.appendChild(p);
+  }
+  setInterval(function () {                       // '3분 전' 같은 표시를 새로 고친다
+    feed.querySelectorAll(".deal").forEach(function (el) {
+      var t = new Date(el.dataset.t);
+      el.querySelector(".when").textContent = agoText(t);
+      el.classList.toggle("is-fresh", Date.now() - t.getTime() < 120000);
+    });
+  }, 30000);
+
+  if (CONFIG.preview) {                            // 시안 확인용: 예시 상품
+    var S = CONFIG.preview, now = Date.now();
+    start(S.slice(0, -1).map(function (d, i, a) { return Object.assign({}, d, { t: new Date(now - (a.length - i) * 9 * 60000 + 4 * 60000).toISOString() }); }));
+    setTimeout(function () { more([Object.assign({}, S[S.length - 1], { t: new Date().toISOString() })]); }, 16000);
+    return;
+  }
+  function load(first) {
+    fetch(CONFIG.dataUrl, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { var list = (j && j.deals) || []; first ? start(list) : more(list); })
+      .catch(function () { if (first) empty(); });
+  }
+  load(true);
+  setInterval(function () { load(!feed.querySelector(".deal")); }, CONFIG.pollSeconds * 1000);
+})();
+</script>
+</body>
+</html>
