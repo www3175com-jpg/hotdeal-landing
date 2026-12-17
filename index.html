@@ -285,7 +285,15 @@ var CONFIG = {
   dataUrl: "https://raw.githubusercontent.com/www3175com-jpg/hotdeal-data/main/deals.json",   // 봇이 방에 올린 글 목록
   pollSeconds: 60,
   metaPixelId: "",                           // 메타 픽셀 번호를 넣으면 버튼을 누를 때 기록한다
-  preview: false                             // true 면 deals.json 대신 예시 상품을 보여 준다 (시안 확인용)
+  preview: false,                            // true 면 deals.json 대신 예시 상품을 보여 준다 (시안 확인용)
+  sample: [                                  // 실제 목록을 아직 받지 못했을 때 '예시 화면'이라고 밝히고 보여 주는 상품
+    { name: "크리넥스 3겹 화장지 30롤", price: 17900, note: "어제보다 1,400원 내림" },
+    { name: "신라면 120g 40개", price: 27480, note: "평소보다 9% 내림" },
+    { name: "다우니 섬유유연제 4L", price: 13900, note: "오늘만 특가" },
+    { name: "신선한 계란 30구", price: 6980, note: "어제보다 500원 내림" },
+    { name: "하기스 기저귀 4단계 2팩", price: 28900, note: "많이 찾는 인기 상품" },
+    { name: "햇반 210g 24개", price: 21900, note: "어제보다 1,100원 내림" }
+  ]
 };
 
 /* ---------- 입장 버튼 ---------- */
@@ -401,10 +409,19 @@ function won(n) { return Number(n).toLocaleString("ko-KR"); }
     setTimeout(pump, 700);
   }
   function more(list) { take(list).forEach(function (d) { queue.push(d); }); if (!calm) pump(); else queue.splice(0).forEach(function (d) { put(d, false); }); }
-  function empty() {
-    var p = document.createElement("p"); p.className = "feed-empty";
-    p.textContent = "지금은 목록을 불러오지 못했어요. 방에 들어가면 바로 볼 수 있어요.";
-    feed.textContent = ""; feed.appendChild(p);
+  var noteEl = document.getElementById("demo-note"), realNote = noteEl.textContent, demoOn = false;
+  function empty() {                               // 실제 목록이 없으면 예시 화면을 보여 준다 (예시라고 밝힌다)
+    if (demoOn) return;
+    demoOn = true;
+    noteEl.innerHTML = "<b>예시 화면이에요</b> 방에 들어오면 실제 핫딜이 이렇게 올라와요.";
+    var S = CONFIG.sample, now = Date.now();
+    shown = {}; queue = []; busy = false;
+    start(S.map(function (d, i) { return Object.assign({}, d, { t: new Date(now - (S.length - i) * 9 * 60000 + 5 * 60000).toISOString() }); }));
+  }
+  function real(list) {                            // 실제 목록이 오면 예시를 걷고 실제 글로 바꾼다
+    demoOn = false; noteEl.textContent = realNote;
+    shown = {}; queue = []; busy = false;
+    start(list);
   }
   setInterval(function () {                       // '3분 전' 같은 표시를 새로 고친다
     feed.querySelectorAll(".deal").forEach(function (el) {
@@ -423,11 +440,15 @@ function won(n) { return Number(n).toLocaleString("ko-KR"); }
   function load(first) {
     fetch(CONFIG.dataUrl, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { var list = (j && j.deals) || []; first ? start(list) : more(list); })
+      .then(function (j) {
+        var list = (j && j.deals) || [];
+        if (!list.length) { if (first) empty(); return; }
+        (first || demoOn) ? real(list) : more(list);
+      })
       .catch(function () { if (first) empty(); });
   }
   load(true);
-  setInterval(function () { load(!feed.querySelector(".deal")); }, CONFIG.pollSeconds * 1000);
+  setInterval(function () { load(false); }, CONFIG.pollSeconds * 1000);
 })();
 </script>
 </body>
